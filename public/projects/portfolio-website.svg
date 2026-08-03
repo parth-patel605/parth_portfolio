@@ -1,0 +1,57 @@
+<!-- Placeholder screenshot — swap for a real capture at /public/projects/portfolio-website.png -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360" role="img" aria-label="Portfolio website preview">
+  <defs>
+    <linearGradient id="p-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0B1220"/><stop offset="55%" stop-color="#12233F"/><stop offset="100%" stop-color="#0B1220"/>
+    </linearGradient>
+    <linearGradient id="p-glow" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#60A5FA"/><stop offset="100%" stop-color="#1D4ED8"/>
+    </linearGradient>
+  </defs>
+  <rect width="480" height="360" fill="url(#p-bg)"/>
+  <circle cx="352" cy="132" r="96" fill="#2563EB" opacity=".22"/>
+  <circle cx="120" cy="268" r="76" fill="#38BDF8" opacity=".12"/>
+
+  <!-- nav -->
+  <rect x="0" y="0" width="480" height="40" fill="#0B1220" opacity=".72"/>
+  <rect x="24" y="14" width="14" height="14" rx="4" fill="#2563EB"/>
+  <rect x="44" y="17" width="52" height="8" rx="4" fill="#1E2A44"/>
+  <g fill="#1E2A44">
+    <rect x="186" y="17" width="26" height="7" rx="3.5"/><rect x="222" y="17" width="30" height="7" rx="3.5"/>
+    <rect x="262" y="17" width="26" height="7" rx="3.5"/><rect x="298" y="17" width="24" height="7" rx="3.5"/>
+  </g>
+  <rect x="408" y="12" width="48" height="17" rx="8.5" fill="#2563EB"/>
+
+  <!-- hero copy -->
+  <rect x="36" y="96" width="60" height="9" rx="4.5" fill="#2563EB"/>
+  <rect x="36" y="120" width="164" height="20" rx="6" fill="#E2E8F0"/>
+  <rect x="36" y="148" width="120" height="20" rx="6" fill="#60A5FA"/>
+  <rect x="36" y="182" width="180" height="7" rx="3.5" fill="#334155"/>
+  <rect x="36" y="196" width="150" height="7" rx="3.5" fill="#334155"/>
+  <rect x="36" y="220" width="76" height="24" rx="8" fill="#2563EB"/>
+  <rect x="122" y="220" width="76" height="24" rx="8" fill="none" stroke="#334155" stroke-width="1.5"/>
+
+  <!-- cube cluster -->
+  <g transform="translate(346 150)">
+    <g opacity=".95">
+      <rect x="-52" y="-52" width="44" height="44" rx="6" fill="url(#p-glow)" transform="skewY(-12)"/>
+      <rect x="4" y="-52" width="44" height="44" rx="6" fill="url(#p-glow)" opacity=".8" transform="skewY(-12)"/>
+      <rect x="-52" y="4" width="44" height="44" rx="6" fill="url(#p-glow)" opacity=".8" transform="skewY(-12)"/>
+      <rect x="4" y="4" width="44" height="44" rx="6" fill="url(#p-glow)" opacity=".65" transform="skewY(-12)"/>
+    </g>
+    <ellipse cx="0" cy="84" rx="76" ry="14" fill="#CBD5E1" opacity=".35"/>
+  </g>
+
+  <!-- cards row -->
+  <g>
+    <rect x="36" y="278" width="126" height="58" rx="8" fill="#101C33" stroke="#1E2A44"/>
+    <rect x="50" y="292" width="24" height="24" rx="7" fill="#1D4ED8"/>
+    <rect x="50" y="322" width="70" height="6" rx="3" fill="#1E2A44"/>
+    <rect x="176" y="278" width="126" height="58" rx="8" fill="#101C33" stroke="#1E2A44"/>
+    <rect x="190" y="292" width="24" height="24" rx="7" fill="#15803D"/>
+    <rect x="190" y="322" width="60" height="6" rx="3" fill="#1E2A44"/>
+    <rect x="316" y="278" width="126" height="58" rx="8" fill="#101C33" stroke="#1E2A44"/>
+    <rect x="330" y="292" width="24" height="24" rx="7" fill="#7C3AED"/>
+    <rect x="330" y="322" width="66" height="6" rx="3" fill="#1E2A44"/>
+  </g>
+</svg>

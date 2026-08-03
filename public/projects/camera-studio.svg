@@ -1,0 +1,51 @@
+<!-- Placeholder screenshot — swap for a real capture at /public/projects/camera-studio.png -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360" role="img" aria-label="Camera Studio preview">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#BFD7FE"/>
+      <stop offset="55%" stop-color="#DCEAFE"/>
+      <stop offset="100%" stop-color="#EEF5FF"/>
+    </linearGradient>
+    <linearGradient id="hill-far" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#94A3B8"/><stop offset="100%" stop-color="#64748B"/>
+    </linearGradient>
+    <linearGradient id="hill-mid" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#4D7C4F"/><stop offset="100%" stop-color="#356138"/>
+    </linearGradient>
+    <linearGradient id="hill-near" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2F5B34"/><stop offset="100%" stop-color="#1E3D22"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="480" height="360" fill="url(#sky)"/>
+  <circle cx="372" cy="76" r="30" fill="#FEF3C7" opacity=".9"/>
+  <circle cx="372" cy="76" r="46" fill="#FDE68A" opacity=".35"/>
+
+  <!-- layered landscape -->
+  <path d="M0 196l86-52 62 34 74-46 92 54 78-38 88 44v128H0Z" fill="url(#hill-far)" opacity=".55"/>
+  <path d="M0 236l70-40 74 30 82-38 86 44 76-30 92 38v120H0Z" fill="url(#hill-mid)"/>
+  <path d="M0 286l96-34 88 26 92-22 106 30 98-18v92H0Z" fill="url(#hill-near)"/>
+
+  <!-- foreground road -->
+  <path d="M204 360l24-72h30l30 72H204Z" fill="#334155" opacity=".85"/>
+  <g stroke="#E2E8F0" stroke-width="3" stroke-dasharray="10 12">
+    <path d="M243 300v58"/>
+  </g>
+
+  <!-- viewfinder overlay -->
+  <g stroke="#fff" stroke-width="2" opacity=".7" fill="none">
+    <path d="M28 28h30M28 28v30M452 28h-30M452 28v30M28 332h30M28 332v-30M452 332h-30M452 332v-30"/>
+  </g>
+  <rect x="196" y="140" width="88" height="88" rx="6" stroke="#fff" stroke-width="2" fill="none" opacity=".85"/>
+  <circle cx="240" cy="184" r="4" fill="#fff" opacity=".9"/>
+
+  <!-- toolbar -->
+  <rect x="150" y="308" width="180" height="34" rx="17" fill="#0F172A" opacity=".72"/>
+  <circle cx="186" cy="325" r="9" fill="#fff" opacity=".9"/>
+  <circle cx="240" cy="325" r="13" fill="#fff"/><circle cx="240" cy="325" r="9" fill="#2563EB"/>
+  <circle cx="294" cy="325" r="9" fill="#fff" opacity=".9"/>
+
+  <!-- ai badge -->
+  <rect x="26" y="26" width="86" height="26" rx="13" fill="#2563EB"/>
+  <text x="69" y="44" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">AI ENHANCE</text>
+</svg>

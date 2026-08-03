@@ -1,0 +1,529 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+    --nav-h: 72px;
+
+    /*
+     * ── Light theme — Lavender Blush ──
+     *
+     * Every light surface is driven by these four tokens, so the palette
+     * changes in one place instead of per component. Cards stay pure white:
+     * that contrast against the tinted page is what separates a card from
+     * the background now that the page is no longer white itself.
+     *
+     * The neutrals below were shifted off blue and onto the same warm
+     * magenta axis as the background — blue-grey borders and muted text on a
+     * pink page read as a mismatch rather than a neutral. Ink is unchanged,
+     * so body-copy contrast is still ~17:1.
+     */
+    --bg: 255 240 245;        /* #FFF0F5 lavender blush */
+    --bg-tint: 253 232 240;   /* one step deeper, for alternating bands */
+    --bg-blue: 251 236 243;   /* softer still, for large wash areas */
+    --card: 255 255 255;      /* #FFFFFF */
+    --ink: 10 12 28;
+    --ink-soft: 22 30 60;
+    --muted: 104 92 110;      /* 5.9:1 on #FFF0F5 */
+    --muted-soft: 150 136 152;
+    --line: 236 219 227;
+    --line-soft: 246 234 240;
+    --icon-ink: #0a0c1c;
+    --icon-ink-contrast: #ffffff;
+    color-scheme: light;
+  }
+
+  [data-theme='dark'] {
+    --bg: 4 8 20;
+    --bg-tint: 8 14 32;
+    --bg-blue: 6 12 28;
+    --card: 10 16 36;
+    --ink: 236 240 255;
+    --ink-soft: 210 220 245;
+    --muted: 130 148 190;
+    --muted-soft: 80 100 145;
+    --line: 22 34 70;
+    --line-soft: 14 24 52;
+    --icon-ink: #dce8ff;
+    --icon-ink-contrast: #050c20;
+    color-scheme: dark;
+  }
+
+  * { @apply border-line; }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: var(--nav-h);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    @apply bg-page text-ink antialiased;
+    font-family: var(--font-sans);
+    font-feature-settings: 'cv02','cv03','cv04','cv11';
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+
+  h1,h2,h3,h4 { @apply tracking-[-0.024em]; }
+
+  :focus-visible {
+    @apply outline-none ring-2 ring-violet-500/70 ring-offset-2 ring-offset-page;
+    border-radius: 8px;
+  }
+
+  ::selection { @apply bg-violet-600/25 text-ink; }
+
+  ::-webkit-scrollbar { width: 5px; height: 5px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb {
+    @apply rounded-full;
+    background: linear-gradient(180deg, #6d28d9, #2563eb);
+  }
+}
+
+@layer components {
+  .shell { @apply mx-auto w-full max-w-[1200px] px-5 sm:px-7 lg:px-10; }
+  .section { @apply scroll-mt-[var(--nav-h)] py-20 sm:py-24 lg:py-28; }
+
+  /* ── Base card: glassy ── */
+  .card {
+    @apply rounded-2xl border bg-surface shadow-card;
+    border-color: rgb(var(--line) / 0.7);
+    transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* ── Glass card ── */
+  .glass-card {
+    border-radius: 20px;
+    border: 1px solid rgb(255 255 255 / 0.08);
+    background: rgb(var(--card) / 0.5);
+    backdrop-filter: blur(32px) saturate(200%);
+    -webkit-backdrop-filter: blur(32px) saturate(200%);
+    box-shadow:
+      0 4px 24px rgb(0 0 0 / 0.12),
+      inset 0 1px 0 rgb(255 255 255 / 0.06);
+    transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .glass-card:hover {
+    border-color: rgb(139 92 246 / 0.3);
+    box-shadow:
+      0 20px 60px rgb(0 0 0 / 0.2),
+      0 0 40px rgb(139 92 246 / 0.1),
+      inset 0 1px 0 rgb(255 255 255 / 0.1);
+    transform: translateY(-4px);
+  }
+
+  /* ── Neon glow card ── */
+  .neon-card {
+    position: relative;
+    border-radius: 20px;
+    background: rgb(var(--card) / 0.6);
+    backdrop-filter: blur(24px);
+    border: 1px solid transparent;
+    transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .neon-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 20px;
+    padding: 1px;
+    background: linear-gradient(135deg,
+      rgb(139 92 246 / 0.5),
+      rgb(59 130 246 / 0.3),
+      rgb(139 92 246 / 0.1),
+      transparent 60%
+    );
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    pointer-events: none;
+  }
+
+  .neon-card:hover::before { opacity: 1; }
+  .neon-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 60px rgb(0 0 0 / 0.15), 0 0 30px rgb(139 92 246 / 0.12);
+  }
+
+  /* ── Eyebrow ── */
+  .eyebrow {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    background: linear-gradient(90deg, #7c3aed, #2563eb);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* ── Chip ── */
+  .chip {
+    @apply inline-flex items-center rounded-lg border px-2.5 py-[3px] text-[11px] font-semibold leading-4;
+    border-color: rgb(var(--line));
+    background: rgb(var(--bg-tint));
+    color: rgb(var(--muted));
+    transition: all 0.2s ease;
+  }
+  .chip:hover {
+    border-color: rgb(139 92 246 / 0.5);
+    background: rgb(139 92 246 / 0.08);
+    color: rgb(139 92 246);
+  }
+
+  /* ── Icon button ── */
+  .icon-btn {
+    @apply inline-flex h-10 w-10 items-center justify-center rounded-xl;
+    border: 1px solid rgb(var(--line));
+    background: rgb(var(--card));
+    color: rgb(var(--muted));
+    transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .icon-btn:hover {
+    transform: translateY(-2px);
+    border-color: rgb(139 92 246 / 0.5);
+    background: rgb(139 92 246 / 0.08);
+    color: rgb(139 92 246);
+    box-shadow: 0 8px 24px rgb(139 92 246 / 0.2);
+  }
+
+  /* ── Form field ── */
+  .field {
+    @apply w-full rounded-xl px-4 py-3.5 text-sm text-ink;
+    border: 1px solid rgb(var(--line));
+    background: rgb(var(--card) / 0.7);
+    backdrop-filter: blur(8px);
+    transition: all 0.25s ease;
+    outline: none;
+  }
+  .field::placeholder { color: rgb(var(--muted-soft)); }
+  .field:focus {
+    border-color: rgb(139 92 246 / 0.6);
+    box-shadow:
+      0 0 0 4px rgb(139 92 246 / 0.12),
+      0 0 24px rgb(139 92 246 / 0.1);
+    background: rgb(var(--card));
+  }
+  .field-label { @apply mb-2 block text-[13px] font-semibold text-ink-soft; }
+
+  /* ── Aurora background ── */
+  .aurora {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .aurora-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.5;
+    animation: aurora-drift 12s ease-in-out infinite alternate;
+  }
+
+  /* ── Dot grid ── */
+  .dot-grid {
+    background-image: radial-gradient(circle at 1px 1px, rgb(139 92 246 / 0.2) 1px, transparent 0);
+    background-size: 20px 20px;
+  }
+
+  /* ── Grid lines ── */
+  .grid-lines {
+    background-image:
+      linear-gradient(to right, rgb(139 92 246 / 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(139 92 246 / 0.05) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+
+  /* ── Gradient text ── */
+  .gradient-text {
+    background: linear-gradient(135deg, #818cf8 0%, #a78bfa 30%, #60a5fa 70%, #818cf8 100%);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: text-shimmer 4s linear infinite;
+  }
+
+  /* ── Animated gradient border ── */
+  .gradient-border {
+    position: relative;
+  }
+  .gradient-border::before {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(135deg, #7c3aed, #2563eb, #7c3aed);
+    background-size: 200% 200%;
+    animation: border-rotate 4s linear infinite;
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+  }
+
+  /* ── Progress bar ── */
+  .progress-bar { @apply h-1.5 w-full overflow-hidden rounded-full bg-line; }
+  .progress-fill {
+    height: 100%;
+    border-radius: 9999px;
+    background: linear-gradient(90deg, #7c3aed, #6366f1, #3b82f6);
+    background-size: 200% 100%;
+    animation: shimmer-bar 3s linear infinite;
+    box-shadow: 0 0 12px rgb(124 58 237 / 0.5);
+  }
+
+  /* ── Glow utilities ── */
+  .glow-violet { box-shadow: 0 0 30px rgb(139 92 246 / 0.35), 0 0 80px rgb(139 92 246 / 0.12); }
+  .glow-blue   { box-shadow: 0 0 30px rgb(59 130 246 / 0.35), 0 0 80px rgb(59 130 246 / 0.12); }
+  .glow-sm     { box-shadow: 0 0 16px rgb(139 92 246 / 0.3); }
+}
+
+@layer utilities {
+  .text-balance { text-wrap: balance; }
+  .text-pretty  { text-wrap: pretty; }
+  .preserve-3d  { transform-style: preserve-3d; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  .glass {
+    background: rgb(var(--card) / 0.5);
+    backdrop-filter: blur(24px) saturate(180%);
+    -webkit-backdrop-filter: blur(24px) saturate(180%);
+  }
+
+  /*
+   * Above-the-fold entry animation, in CSS rather than Framer Motion.
+   *
+   * Framer applies its `initial` state as an inline style during SSR, so a
+   * JS-driven fade-in ships `opacity:0` in the HTML and the content stays
+   * invisible until the bundle downloads, parses and hydrates — which made
+   * the hero <h1> the LCP element at 3.3s. A CSS animation starts at first
+   * paint instead, so the same motion no longer blocks the largest paint.
+   *
+   * Timing matches the previous Framer config exactly (0.7s, the same
+   * cubic-bezier); .hero-rise-N are the staggered delays.
+   */
+  /*
+   * About visual card.
+   *
+   * The float is a CSS animation, not a JS one, so it runs on the compositor
+   * and keeps ticking at 60fps while the main thread is busy. It is also a
+   * separate element from the parallax wrapper: both animate `transform`, and
+   * one element cannot hold two independent transforms without the outer one
+   * clobbering the inner. Nesting composes them instead.
+   *
+   * translate3d (not translateY) to force a GPU layer, and only `transform`
+   * is animated — nothing here triggers layout or paint.
+   */
+  .about-float {
+    animation: about-float 6s ease-in-out infinite;
+    will-change: transform;
+    transform: translate3d(0, 0, 0);
+  }
+  .about-particle {
+    animation: about-particle 7s ease-in-out infinite;
+    will-change: transform, opacity;
+  }
+  .about-aurora {
+    animation: about-aurora 9s ease-in-out infinite alternate;
+    will-change: transform, opacity;
+  }
+
+  /*
+   * Portrait-frame scene. Every one of these animates transform or opacity
+   * only — never box-shadow, filter or a colour, which would repaint each
+   * frame. The breathing border is a separate overlay whose opacity is
+   * animated, precisely so the frame's real box-shadow can stay static.
+   */
+  .about-orbit      { animation: about-spin 42s linear infinite; will-change: transform; }
+  .about-orbit-slow { animation: about-spin 68s linear infinite reverse; will-change: transform; }
+  .about-breathe    { animation: about-breathe 6s ease-in-out infinite; will-change: opacity; }
+  .about-planet     { animation: about-planet 9s ease-in-out infinite; will-change: transform, opacity; }
+
+  .hero-rise {
+    animation: fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .hero-rise-1 { animation-delay: 0.1s; }
+  .hero-rise-2 { animation-delay: 0.2s; }
+  .hero-rise-3 { animation-delay: 0.3s; }
+  .hero-rise-4 { animation-delay: 0.4s; }
+  .hero-rise-5 { animation-delay: 0.5s; }
+}
+
+/* ══════════════════════════════════════════
+   KEYFRAMES
+═══════════════════════════════════════════ */
+@keyframes aurora-drift {
+  0%   { transform: translate(0,0) scale(1); }
+  50%  { transform: translate(60px, -40px) scale(1.1); }
+  100% { transform: translate(-30px, 60px) scale(0.95); }
+}
+
+@keyframes text-shimmer {
+  0%   { background-position: 0% center; }
+  100% { background-position: 200% center; }
+}
+
+@keyframes shimmer-bar {
+  0%   { background-position: 200% center; }
+  100% { background-position: -200% center; }
+}
+
+@keyframes border-rotate {
+  0%   { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+
+/* ══════════════════════════════════════════
+   HERO VISUAL PANEL
+   Was nine infinite framer-motion animations. Each drove a main-thread rAF
+   tick for as long as the page was open — including while scrolled past —
+   and several of the animated elements also carry backdrop-filter, so every
+   frame re-rasterised a blurred backdrop. Lighthouse attributed 3.2s of
+   styleLayout and 643ms of script CPU to this.
+   As CSS keyframes on transform/opacity only, the compositor owns them and
+   the main thread does no per-frame work. Durations, easings, delays and
+   transform order are unchanged, so the motion is identical.
+   The global prefers-reduced-motion block at the end of this file freezes
+   every one of them at a resting end state.
+═══════════════════════════════════════════ */
+.hero-ring-cw,
+.hero-ring-ccw,
+.hero-sphere,
+.hero-float,
+.hero-enter,
+.hero-code-panel {
+  /* Promote once, up front, rather than letting each animation start cause a
+     fresh layer promotion mid-scroll. */
+  will-change: transform;
+}
+
+.hero-ring-cw {
+  transform-style: preserve-3d;
+  animation: hero-ring-cw 40s linear infinite;
+}
+.hero-ring-ccw {
+  transform-style: preserve-3d;
+  animation: hero-ring-ccw 50s linear infinite;
+}
+/* rotateX/rotateY are baked into the keyframes rather than set separately:
+   framer emitted them in this exact order (rotateX, rotateY, rotateZ), and a
+   CSS transform list is order-sensitive. */
+@keyframes hero-ring-cw {
+  from { transform: rotateX(70deg) rotateZ(0deg); }
+  to   { transform: rotateX(70deg) rotateZ(360deg); }
+}
+@keyframes hero-ring-ccw {
+  from { transform: rotateX(60deg) rotateY(20deg) rotateZ(0deg); }
+  to   { transform: rotateX(60deg) rotateY(20deg) rotateZ(-360deg); }
+}
+
+.hero-sphere {
+  animation: hero-sphere 4s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+@keyframes hero-sphere {
+  0%, 100% { transform: scale(1);    opacity: 0.8; }
+  50%      { transform: scale(1.05); opacity: 1; }
+}
+
+/* Float and entry live on two nested elements because they animate the same
+   property. Outer translates, inner scales — the same order framer composed
+   them in on its single element. */
+.hero-float {
+  animation: hero-float 5s ease-in-out infinite;
+}
+@keyframes hero-float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-10px); }
+}
+
+.hero-enter {
+  animation: hero-enter 1s ease-out both;
+  will-change: transform, opacity;
+}
+@keyframes hero-enter {
+  from { opacity: 0; transform: scale(0.8); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+.hero-code-panel {
+  animation: hero-code-panel 6s ease-in-out infinite;
+}
+@keyframes hero-code-panel {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-15px); }
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* 10px of travel — inside the 8–12px brief, and small enough that the card
+   never appears to drift away from the text it sits beside. */
+@keyframes about-float {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50%      { transform: translate3d(0, -10px, 0); }
+}
+
+@keyframes about-particle {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1);      opacity: 0.35; }
+  50%      { transform: translate3d(0, -18px, 0) scale(1.15); opacity: 0.85; }
+}
+
+@keyframes about-aurora {
+  0%   { transform: translate3d(0, 0, 0) scale(1);        opacity: 0.45; }
+  100% { transform: translate3d(14px, -12px, 0) scale(1.12); opacity: 0.75; }
+}
+
+/* Orbit rings. Rotation only, so the compositor owns it entirely. */
+@keyframes about-spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* The "breathing" border light — opacity on an overlay, never a live shadow. */
+@keyframes about-breathe {
+  0%, 100% { opacity: 0.32; }
+  50%      { opacity: 0.72; }
+}
+
+@keyframes about-planet {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1);    opacity: 0.75; }
+  50%      { transform: translate3d(0, -6px, 0) scale(1.04); opacity: 1; }
+}
+
+/*
+ * `slide-shimmer` is deliberately NOT defined here. It is declared once in
+ * tailwind.config.ts and emitted by Tailwind because `animate-slide-shimmer`
+ * is used in components/ui/button.tsx. A second copy in this file shipped the
+ * same rule twice. The ten other keyframes that used to sit here — float,
+ * floatSlow, spinSlow, pulseRing, marquee, glow-pulse, ping-slow, shimmer,
+ * particle-float, star-twinkle — were referenced by nothing at all, in this
+ * file or in any component, and shipped to every visitor regardless.
+ */
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *,*::before,*::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    /* Without this, a staggered entry animation with fill-mode:both would
+       still hold its hidden initial state for the whole delay. */
+    animation-delay: 0s !important;
+  }
+}

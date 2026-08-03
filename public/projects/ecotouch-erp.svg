@@ -1,0 +1,70 @@
+<!-- Placeholder screenshot — swap for a real capture at /public/projects/ecotouch-erp.png -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360" role="img" aria-label="EcoTouch ERP dashboard preview">
+  <defs>
+    <linearGradient id="e-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0C1A16"/>
+      <stop offset="100%" stop-color="#0A1220"/>
+    </linearGradient>
+    <linearGradient id="e-area" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#22C55E" stop-opacity=".55"/>
+      <stop offset="100%" stop-color="#22C55E" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="480" height="360" fill="url(#e-bg)"/>
+  <rect width="480" height="30" fill="#0A1512"/>
+  <circle cx="18" cy="15" r="4.5" fill="#EF4444"/><circle cx="34" cy="15" r="4.5" fill="#F59E0B"/><circle cx="50" cy="15" r="4.5" fill="#22C55E"/>
+  <rect x="196" y="10" width="88" height="10" rx="5" fill="#14251F"/>
+
+  <rect x="0" y="30" width="98" height="330" fill="#09140F"/>
+  <circle cx="24" cy="52" r="9" fill="#22C55E"/>
+  <rect x="40" y="47" width="44" height="9" rx="4.5" fill="#16342A"/>
+  <g fill="#16342A">
+    <rect x="14" y="78" width="70" height="8" rx="4"/><rect x="14" y="96" width="58" height="8" rx="4"/>
+    <rect x="14" y="114" width="66" height="8" rx="4"/><rect x="14" y="132" width="50" height="8" rx="4"/>
+    <rect x="14" y="150" width="62" height="8" rx="4"/><rect x="14" y="168" width="44" height="8" rx="4"/>
+  </g>
+  <rect x="10" y="74" width="3" height="16" rx="1.5" fill="#22C55E"/>
+
+  <!-- KPI tiles -->
+  <g>
+    <rect x="112" y="44" width="110" height="58" rx="8" fill="#0E1D18" stroke="#1B3229"/>
+    <rect x="124" y="56" width="40" height="7" rx="3.5" fill="#2B4A3E"/>
+    <rect x="124" y="72" width="62" height="14" rx="4" fill="#22C55E"/>
+    <rect x="236" y="44" width="110" height="58" rx="8" fill="#0E1D18" stroke="#1B3229"/>
+    <rect x="248" y="56" width="46" height="7" rx="3.5" fill="#2B4A3E"/>
+    <rect x="248" y="72" width="54" height="14" rx="4" fill="#38BDF8"/>
+    <rect x="360" y="44" width="106" height="58" rx="8" fill="#0E1D18" stroke="#1B3229"/>
+    <rect x="372" y="56" width="38" height="7" rx="3.5" fill="#2B4A3E"/>
+    <rect x="372" y="72" width="58" height="14" rx="4" fill="#FBBF24"/>
+  </g>
+
+  <!-- chart -->
+  <rect x="112" y="116" width="234" height="140" rx="8" fill="#0E1D18" stroke="#1B3229"/>
+  <rect x="126" y="130" width="70" height="8" rx="4" fill="#2B4A3E"/>
+  <path d="M126 226l32-26 30 14 32-38 30 20 32-44 32 30v34H126Z" fill="url(#e-area)"/>
+  <path d="M126 226l32-26 30 14 32-38 30 20 32-44 32 30" stroke="#22C55E" stroke-width="2.5" fill="none" stroke-linejoin="round"/>
+  <g stroke="#1B3229" stroke-width="1">
+    <path d="M126 244h208M126 214h208M126 184h208M126 154h208"/>
+  </g>
+
+  <!-- side list -->
+  <rect x="360" y="116" width="106" height="140" rx="8" fill="#0E1D18" stroke="#1B3229"/>
+  <g fill="#1B3229">
+    <rect x="372" y="132" width="60" height="7" rx="3.5"/>
+    <rect x="372" y="152" width="82" height="6" rx="3"/><rect x="372" y="166" width="70" height="6" rx="3"/>
+    <rect x="372" y="180" width="78" height="6" rx="3"/><rect x="372" y="194" width="60" height="6" rx="3"/>
+    <rect x="372" y="208" width="74" height="6" rx="3"/><rect x="372" y="222" width="56" height="6" rx="3"/>
+  </g>
+
+  <!-- table -->
+  <rect x="112" y="270" width="354" height="74" rx="8" fill="#0E1D18" stroke="#1B3229"/>
+  <g fill="#1B3229">
+    <rect x="126" y="284" width="80" height="7" rx="3.5"/><rect x="226" y="284" width="60" height="7" rx="3.5"/>
+    <rect x="306" y="284" width="60" height="7" rx="3.5"/><rect x="386" y="284" width="60" height="7" rx="3.5"/>
+    <rect x="126" y="304" width="320" height="1"/>
+    <rect x="126" y="314" width="70" height="6" rx="3"/><rect x="226" y="314" width="52" height="6" rx="3"/>
+    <rect x="306" y="314" width="44" height="6" rx="3"/>
+  </g>
+  <rect x="386" y="310" width="46" height="14" rx="7" fill="#14532D"/>
+  <rect x="126" y="330" width="70" height="6" rx="3" fill="#1B3229"/>
+</svg>

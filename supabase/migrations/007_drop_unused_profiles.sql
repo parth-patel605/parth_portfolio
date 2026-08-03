@@ -1,0 +1,28 @@
+-- ============================================================================
+--  Drop the unused `profiles` table
+--
+--  Every column here (full_name, first_name, last_name, profile_image,
+--  professional_title, short_bio, long_bio, location, email, phone,
+--  resume_url) duplicated content that now genuinely lives elsewhere and is
+--  actually rendered:
+--
+--    name / role              -> hero.heading_line_1/2, hero.subtitle
+--    bio                      -> about.description
+--    email / socials          -> social_links
+--    resume                   -> hero.secondary_button_url (the "Download CV" button)
+--    profile_image            -> nothing. The public Hero/About never render
+--                                a personal photo, so this field had no
+--                                frontend element at all.
+--
+--  The admin page that edited this table (/admin/profile) was already
+--  removed, along with every query, mutation, schema and type that touched
+--  it. This migration removes the table itself so the database matches:
+--  no admin control may exist for a table with zero live consumers, and no
+--  table may exist with zero live consumers.
+--
+--  Plain `public` schema table — unlike storage.buckets/storage.objects,
+--  nothing blocks a normal DROP TABLE here. Dependent policies and the
+--  touch_updated_at trigger are removed automatically by CASCADE.
+-- ============================================================================
+
+drop table if exists public.profiles cascade;
